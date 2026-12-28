@@ -1,0 +1,17 @@
+# Example GitHub Actions workflow. Copy it to .github/workflows/ in YOUR app repo
+# (it needs real .riv files in assets/rive, so it is not active in this repo).
+name: Check Rive schemas
+on: [pull_request]
+jobs:
+  rive-schemas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - name: Check .riv schemas
+        run: |
+          npx rive-gen-types --all assets/rive
+          test -z "$(git status --porcelain -- 'assets/rive/*.riv.d.ts')"

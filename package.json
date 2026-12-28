@@ -1,0 +1,20 @@
+{
+  "name": "rive-react-native-typescript-schemas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Type-safe Rive files in React Native: generate .riv.d.ts schemas with rive-gen-types and use them with Data Binding hooks.",
+  "license": "MIT",
+  "scripts": {
+    "rive:types": "rive-gen-types --all assets/rive",
+    "rive:check": "sh scripts/check-rive-schemas.sh",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rive-app/react-native": "^0.5.20",
+    "react-native-nitro-modules": ">=0.35.10 <0.38"
+  },
+  "devDependencies": {
+    "@rive-app/canvas": "^2.39.0",
+    "typescript": "^5.0.0"
+  }
+}
